@@ -34,7 +34,7 @@ services:
 
   authentik-server:
     # 2025.2.4 タグは arm64 単体に置き換わり amd64 runner で起動しないため multi-arch の 2025.2.3 を固定
-    image: ghcr.io/goauthentik/server:2025.2.3@sha256:845a54b86313cfec16c081dce345a154c771621a330de1d4635a53c24f7295a4
+    image: ghcr.io/goauthentik/server:2025.12.6@sha256:d4c1750e26bb7faa4d09e23305d75b54957ce4b81cee8e3acf4cc4bb8635d705
     command: server
     environment:
       AUTHENTIK_REDIS__HOST: redis
@@ -66,7 +66,7 @@ services:
       timeout: 5s
 
   authentik-worker:
-    image: ghcr.io/goauthentik/server:2025.2.3@sha256:845a54b86313cfec16c081dce345a154c771621a330de1d4635a53c24f7295a4
+    image: ghcr.io/goauthentik/server:2025.12.6@sha256:d4c1750e26bb7faa4d09e23305d75b54957ce4b81cee8e3acf4cc4bb8635d705
     command: worker
     environment:
       AUTHENTIK_REDIS__HOST: redis
@@ -88,7 +88,7 @@ services:
 
   # SeaweedFS (S3 互換)。Bun S3 client に bucket 作成 API が無いので -bucket で起動時に作る
   seaweedfs:
-    image: chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
     command: ["mini", "-dir=/data", "-bucket=${S3_BUCKET:-music-analyzer}"]
     environment:
       AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-s3admin}
