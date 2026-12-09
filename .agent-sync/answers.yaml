@@ -1,0 +1,9 @@
+# PR で走る CI の workflow の名前 (workflow の name:)。1 件以上。その完了で起動し、全部が head の commit で成功していることを merge の条件にする。
+dependabot_automerge_ci_workflows: [CI]
+# 対象の版と、同じ major の新しい版が、公開からこの日数経っていること。.github/dependabot.yml の cooldown.default-days と揃える。
+dependabot_automerge_cooldown_days: 7
+# 自動 merge しない依存の名前 (Dependabot の commit message の dependency-name と完全一致)。
+dependabot_automerge_exclude:
+  - goauthentik/server
+  - prisma
+  - "@prisma/client"

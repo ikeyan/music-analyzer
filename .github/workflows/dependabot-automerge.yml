@@ -1,0 +1,31 @@
+# agent-sync が ikeyan/agent-files の dependabot-automerge 部品から描画して置く。編集しない (値は .agent-sync/answers.yaml、更新は .agent-sync/archetype/archetype.yaml の sha)。
+# 判定の条件・権限・注意 (GITHUB_TOKEN の merge は既定ブランチの workflow を起こさない) は、呼び出す再利用ワークフローの先頭にある。
+name: dependabot-automerge
+
+on:
+  workflow_run:
+    workflows:
+      - "CI"
+    types: [completed]
+  schedule:
+    - cron: "23 21 * * *"
+
+permissions: {}
+
+jobs:
+  automerge:
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      statuses: read
+      actions: read
+    uses: ikeyan/agent-files/.github/workflows/dependabot-automerge.yml@9986f16bb2c6c6d76e6a1c807b7d9dc145cb40bf
+    with:
+      cooldown-days: 7
+      required-workflows: |
+        CI
+      exclude: |
+        goauthentik/server
+        prisma
+        @prisma/client
