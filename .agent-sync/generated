@@ -1,3 +1,3 @@
 .agent-sync/render.sb	9f0ca5981d6bd211b66fe64214f7dec69f9c7ead
 .agent-sync/sync.sh	4dbebde15796c0ad8878cee2fc5e1512db8752c1
-.github/workflows/dependabot-automerge.yml	c5d690a89e16bc98af669f2772858f7cb74d0a77
+.github/workflows/dependabot-automerge.yml	ca275ec627070948326cb567c654d82e10fcc1a7

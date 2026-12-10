@@ -1,4 +1,4 @@
 description: このリポが使う ikeyan/agent-files の部品
 catalog:
   agent-files:
-    source: https://github.com/ikeyan/agent-files.git#9986f16bb2c6c6d76e6a1c807b7d9dc145cb40bf
+    source: https://github.com/ikeyan/agent-files.git#cc09c82f09c038e9c461556fb2289c133c1e302f

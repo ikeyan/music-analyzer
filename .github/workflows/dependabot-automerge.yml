@@ -9,6 +9,7 @@ on:
     types: [completed]
   schedule:
     - cron: "23 21 * * *"
+  workflow_dispatch:
 
 permissions: {}
 
@@ -20,7 +21,7 @@ jobs:
       checks: read
       statuses: read
       actions: read
-    uses: ikeyan/agent-files/.github/workflows/dependabot-automerge.yml@9986f16bb2c6c6d76e6a1c807b7d9dc145cb40bf
+    uses: ikeyan/agent-files/.github/workflows/dependabot-automerge.yml@cc09c82f09c038e9c461556fb2289c133c1e302f
     with:
       cooldown-days: 7
       required-workflows: |
