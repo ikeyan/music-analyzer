@@ -15,7 +15,6 @@
     "allowImportingTsExtensions": true,
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["bun", "vite/client"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./app/*"],
       // globalStore の cache links 配下から import される react に @types が届かないため、

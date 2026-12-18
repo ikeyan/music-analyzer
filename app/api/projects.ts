@@ -1297,7 +1297,7 @@ export const projects = new Hono()
   .get(
     "/:id/audios/:audioId/spectrograms/:specId/tiles/:harmonic/:level/:index",
     vValidator("param", spectrogramTileParamSchema),
-    (c) => {
+    async (c) => {
       const { id, audioId, specId, harmonic, level, index } = c.req.valid("param");
       const h = Number(harmonic);
       const lv = Number(level);
