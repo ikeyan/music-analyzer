@@ -1,6 +1,6 @@
 import { vValidator } from "@hono/valibot-validator";
 import { Effect, Either, pipe } from "effect";
-import { Hono } from "hono";
+import { Hono, type TypedResponse } from "hono";
 import * as v from "valibot";
 import { requireUser } from "../lib/auth";
 import { leftErr, provideEitherJson } from "../lib/either-json";
@@ -1297,7 +1297,7 @@ export const projects = new Hono()
   .get(
     "/:id/audios/:audioId/spectrograms/:specId/tiles/:harmonic/:level/:index",
     vValidator("param", spectrogramTileParamSchema),
-    (c) => {
+    async (c): Promise<Response | (Response & TypedResponse<{ error: string }, 400, "json">)> => {
       const { id, audioId, specId, harmonic, level, index } = c.req.valid("param");
       const h = Number(harmonic);
       const lv = Number(level);
