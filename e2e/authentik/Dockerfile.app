@@ -16,7 +16,7 @@ WORKDIR /app
 COPY package.json bun.lock proxy-ca.crt* ./
 COPY patches/ ./patches/
 RUN --mount=type=cache,target=/root/.bun/install/cache,sharing=locked \
-    NODE_EXTRA_CA_CERTS="$PWD/proxy-ca.crt" bun install --frozen-lockfile
+    NODE_EXTRA_CA_CERTS="$PWD/proxy-ca.crt" BUN_INSTALL_GLOBAL_STORE=0 bun install --frozen-lockfile --linker=isolated
 
 COPY prisma ./prisma
 COPY prisma.config.ts tsconfig.json vite.config.ts .oxlintrc.json .oxfmtrc.json ./
