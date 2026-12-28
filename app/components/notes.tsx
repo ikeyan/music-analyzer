@@ -54,6 +54,7 @@ export function NoteOverlay({
   // 切替直後に前の estimation の notes を描き続けないよう、取得中は空にする
   useEffect(() => {
     let cancelled = false;
+    // oxlint-disable-next-line react/set-state-in-effect -- 切替直後に前の結果を描かないよう取得前に空にする
     setResult(null);
     setError(null);
     fetchNotes(estimation)

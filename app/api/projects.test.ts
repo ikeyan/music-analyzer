@@ -60,7 +60,7 @@ async function putRawChunk(
   index: number,
   body: Uint8Array<ArrayBuffer>,
   contentType = "application/octet-stream",
-): Promise<Response> {
+) {
   return await client.projects[":id"].uploads[":uploadId"].chunks[":index"].$put(
     { param: { id: projectId, uploadId, index: String(index) } },
     // headers は per-call options に置く (init.headers だと hc が hc-level headers を

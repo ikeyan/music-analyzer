@@ -1095,6 +1095,7 @@ export function SpectrogramDialogBody({
             />
             <datalist id="bins-per-octave-presets">
               {[12, 19, 24, 31, 36, 41, 48, 53, 62, 72, 82].map((bpo) => (
+                // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- datalist の候補値でラベル不要
                 <option key={bpo} value={String(bpo)} />
               ))}
             </datalist>

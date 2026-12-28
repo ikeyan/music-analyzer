@@ -114,6 +114,7 @@ export default function ProjectDetail({ initial }: { initial: ProjectDetailData 
   // hover レンズを Ctrl/Cmd (or マルチタッチ) で追従停止して触れる状態にする
   const [lensFrozen, setLensFrozen] = useState(false);
   const frozenRef = useRef(false);
+  // oxlint-disable-next-line react/refs -- 毎 render の最新値を event handler から読むため
   frozenRef.current = lensFrozen;
   const rowsRef = useRef<HTMLDivElement | null>(null);
 
@@ -156,6 +157,7 @@ export default function ProjectDetail({ initial }: { initial: ProjectDetailData 
     if (restoredRef.current) saveLocal(lensMaxHKey, lensMaxHarmonic);
   }, [lensMaxHKey, lensMaxHarmonic]);
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- hydration mismatch を避けて mount 後に localStorage から復元
     setSpecViews(loadLocal(viewsKey, {} as Record<string, SpectrogramSelection | undefined>));
     setPlaybackLens(loadLocal(lensKey, false));
     setAutoScroll(loadLocal(autoScrollKey, false));
@@ -305,6 +307,7 @@ export default function ProjectDetail({ initial }: { initial: ProjectDetailData 
   // ズーム変更で再生ヘッド (赤線) の画面上の位置が動かないよう scrollLeft を補正する。
   // currentTime は毎フレーム変わるので ref 経由で読み、pxPerSec 変化時だけ走らせる
   const currentTimeRef = useRef(currentTime);
+  // oxlint-disable-next-line react/refs -- 毎 render の最新値を layout effect から読むため
   currentTimeRef.current = currentTime;
   const prevPxRef = useRef(pxPerSec);
   useLayoutEffect(() => {
@@ -1185,6 +1188,7 @@ function PlaybackLensPane({
   const lensHeight = Math.max(120, geo.h - LENS_PANE_HEADER_H - 16 - 44);
   return (
     <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- fieldset の既定枠と layout を避ける
       role="group"
       aria-label="再生位置レンズ"
       onPointerDown={onDownMargin}
@@ -2051,6 +2055,7 @@ function ModalShell({
   }, [onClose]);
   return (
     <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- <dialog> の既定スタイルと top layer を避けて div で overlay を組んでいる
       role="dialog"
       aria-modal="true"
       aria-label={title}

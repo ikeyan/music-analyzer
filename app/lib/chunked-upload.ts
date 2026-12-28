@@ -50,7 +50,9 @@ export async function chunkedUpload(
   return { ok: true, task };
 }
 
-async function readError(res: Response): Promise<{ ok: false; error: string; status: number }> {
+async function readError(
+  res: Pick<Response, "json" | "status">,
+): Promise<{ ok: false; error: string; status: number }> {
   const body = (await res.json().catch(() => ({}))) as { error?: string };
   return {
     ok: false,
