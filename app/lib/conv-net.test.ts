@@ -114,17 +114,15 @@ describe("conv-net", () => {
           w: fc.array(fc.integer({ min: -2, max: 2 }), { minLength: 75, maxLength: 75 }),
           b: fc.array(fc.integer({ min: 1, max: 3 }), { minLength: cout, maxLength: cout }),
         })
-        .map(
-          ({ kt, w, b }): ConvLayer => ({
-            in: cin,
-            out: cout,
-            kt,
-            kb: 1,
-            w: w.slice(0, cout * cin * kt),
-            b,
-            act: "relu",
-          }),
-        );
+        .map(({ kt, w, b }): ConvLayer => ({
+          in: cin,
+          out: cout,
+          kt,
+          kb: 1,
+          w: w.slice(0, cout * cin * kt),
+          b,
+          act: "relu",
+        }));
     await fc.assert(
       fc.asyncProperty(
         fc.integer({ min: 1, max: 8 }),
